@@ -5,7 +5,10 @@ import app from './app.js';
 import prisma from './prisma/client.js';
 import { config, validateEnv } from './config/env.js';
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> ea91014ced2e389037b35870a15759ca0bb6ec23
 // Validate environment variables
 validateEnv();
 
@@ -97,7 +100,10 @@ const gracefulShutdown = async (signal: string) => {
 };
 
 process.on('SIGINT', () => gracefulShutdown('SIGINT'));
+<<<<<<< HEAD
 
+=======
+>>>>>>> ea91014ced2e389037b35870a15759ca0bb6ec23
 process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
 
 // Handle uncaught exceptions
