@@ -9,7 +9,6 @@ import { config, validateEnv } from './config/env.js';
 validateEnv();
 
 const PORT = config.server.port;
-
 // Create HTTP server
 const httpServer = createServer(app);
 
@@ -35,7 +34,6 @@ io.on('connection', (socket) => {
     io.emit('message', data);
   });
 });
-
 // Start server with graceful error handling
 const startServer = () => {
   httpServer.listen(PORT, () => {
