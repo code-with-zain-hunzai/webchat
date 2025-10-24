@@ -1,5 +1,6 @@
 import axiosInstance from '../api/axios';
 import { ErrorHandler } from '../utils/error-handler';
+import { resetRefreshAttempts } from '../utils/token-refresh';
 import { toast } from 'sonner';
 import type {
   LoginCredentials,
@@ -22,6 +23,8 @@ export class AuthService {
         '/api/auth/register',
         credentials
       );
+      // Reset refresh attempts on successful registration
+      resetRefreshAttempts();
       // Show success toast
       toast.success(data.message || 'Registration successful!');
       return data;
@@ -53,6 +56,8 @@ export class AuthService {
         '/api/auth/login',
         credentials
       );
+      // Reset refresh attempts on successful login
+      resetRefreshAttempts();
       // Show success toast
       toast.success(data.message || 'Login successful!');
       return data;

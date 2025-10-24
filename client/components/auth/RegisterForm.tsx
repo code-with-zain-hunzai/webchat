@@ -5,10 +5,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { registerSchema, type RegisterFormData } from '@/lib/schemas/auth.schema';
 import { useAuth } from '@/lib/hooks/useAuth';
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 export function RegisterForm() {
   const { register: registerUser, isRegisterPending, registerError } = useAuth();
+  const isSubmittingRef = useRef(false);
 
   const {
     register,
@@ -20,6 +21,12 @@ export function RegisterForm() {
   });
 
   const onSubmit = (data: RegisterFormData) => {
+    // Prevent multiple submissions
+    if (isSubmittingRef.current || isRegisterPending) {
+      return;
+    }
+    
+    isSubmittingRef.current = true;
     const { confirmPassword, ...credentials } = data;
     registerUser(credentials);
   };
@@ -27,6 +34,8 @@ export function RegisterForm() {
   // Reset form when there's an error to re-enable the button
   useEffect(() => {
     if (registerError) {
+      // Reset the submission flag when there's an error
+      isSubmittingRef.current = false;
       // Small delay to ensure the error state is properly handled
       const timer = setTimeout(() => {
         reset();
@@ -34,6 +43,13 @@ export function RegisterForm() {
       return () => clearTimeout(timer);
     }
   }, [registerError, reset]);
+
+  // Reset submission flag when registration is successful (no longer pending)
+  useEffect(() => {
+    if (!isRegisterPending) {
+      isSubmittingRef.current = false;
+    }
+  }, [isRegisterPending]);
 
   return (
     <div className="w-full max-w-md space-y-8 rounded-lg bg-white p-8 shadow-lg dark:bg-zinc-900">
@@ -46,7 +62,13 @@ export function RegisterForm() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-6">
+      <form 
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleSubmit(onSubmit)(e);
+        }} 
+        className="mt-8 space-y-6"
+      >
 
         <div className="space-y-4">
           <div>
@@ -148,7 +170,7 @@ export function RegisterForm() {
 
         <button
           type="submit"
-          disabled={isRegisterPending}
+          disabled={isRegisterPending || isSubmittingRef.current}
           className="w-full rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:focus:ring-offset-zinc-900"
         >
           {isRegisterPending ? 'Creating account...' : 'Create account'}

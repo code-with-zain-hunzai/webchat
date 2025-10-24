@@ -4,7 +4,7 @@ import { useAuth } from '@/lib/hooks/useAuth';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
-export default function ChatPage() {
+export default function DashboardPage() {
   const { user, isAuthenticated, isLoading, logout, isLogoutPending } = useAuth();
   const router = useRouter();
 
@@ -35,7 +35,7 @@ export default function ChatPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-zinc-900 dark:text-white">
-              WebChat
+              Dashboard
             </h1>
             <p className="text-sm text-zinc-600 dark:text-zinc-400">
               Welcome back, {user.username}!
@@ -51,42 +51,25 @@ export default function ChatPage() {
         </div>
       </header>
 
-      <main className="flex flex-1 items-center justify-center p-6">
+      <main className="flex flex-1 items-center justify-center">
         <div className="text-center">
-          <h2 className="text-3xl font-bold text-zinc-900 dark:text-white">
-            Chat Page
+          <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">
+            Welcome to your Dashboard
           </h2>
           <p className="mt-4 text-zinc-600 dark:text-zinc-400">
-            This is where your chat interface will go.
+            You are successfully authenticated! This is a simple dashboard page.
           </p>
-          <div className="mt-8 rounded-lg bg-white p-6 shadow-lg dark:bg-zinc-800">
-            <h3 className="mb-4 text-xl font-semibold text-zinc-900 dark:text-white">
-              User Info
+          <div className="mt-8 rounded-lg bg-white p-6 shadow-sm dark:bg-zinc-800">
+            <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">
+              User Information
             </h3>
-            <dl className="space-y-2 text-left">
-              <div>
-                <dt className="font-medium text-zinc-700 dark:text-zinc-300">
-                  Username:
-                </dt>
-                <dd className="text-zinc-600 dark:text-zinc-400">{user.username}</dd>
-              </div>
-              <div>
-                <dt className="font-medium text-zinc-700 dark:text-zinc-300">
-                  Email:
-                </dt>
-                <dd className="text-zinc-600 dark:text-zinc-400">{user.email}</dd>
-              </div>
-              <div>
-                <dt className="font-medium text-zinc-700 dark:text-zinc-300">
-                  User ID:
-                </dt>
-                <dd className="text-zinc-600 dark:text-zinc-400">{user.id}</dd>
-              </div>
-            </dl>
+            <div className="mt-4 space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+              <p><strong>Username:</strong> {user.username}</p>
+              <p><strong>Email:</strong> {user.email}</p>
+            </div>
           </div>
         </div>
       </main>
     </div>
   );
 }
-

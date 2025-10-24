@@ -1,14 +1,9 @@
 import { createServer } from 'http';
-import { Server as SocketIOServer } from 'socket.io';
 import { exec } from 'child_process';
 import app from './app.js';
 import prisma from './prisma/client.js';
 import { config, validateEnv } from './config/env.js';
 
-<<<<<<< HEAD
-
-=======
->>>>>>> ea91014ced2e389037b35870a15759ca0bb6ec23
 // Validate environment variables
 validateEnv();
 
@@ -16,28 +11,6 @@ const PORT = config.server.port;
 // Create HTTP server
 const httpServer = createServer(app);
 
-// Initialize Socket.IO
-const io = new SocketIOServer(httpServer, {
-  cors: {
-    origin: process.env.CLIENT_URL || 'http://localhost:3000',
-    credentials: true,
-  },
-});
-
-// Socket.IO connection handler
-io.on('connection', (socket) => {
-  console.log('User connected:', socket.id);
-
-  socket.on('disconnect', () => {
-    console.log('User disconnected:', socket.id);
-  });
-
-  // Add your socket event handlers here
-  socket.on('message', (data) => {
-    console.log('Message received:', data);
-    io.emit('message', data);
-  });
-});
 // Start server with graceful error handling
 const startServer = () => {
   httpServer.listen(PORT, () => {
@@ -87,11 +60,6 @@ const gracefulShutdown = async (signal: string) => {
     console.log('HTTP server closed');
   });
   
-  // Close Socket.IO
-  io.close(() => {
-    console.log('Socket.IO closed');
-  });
-  
   // Disconnect from database
   await prisma.$disconnect();
   console.log('Database disconnected');
@@ -100,10 +68,6 @@ const gracefulShutdown = async (signal: string) => {
 };
 
 process.on('SIGINT', () => gracefulShutdown('SIGINT'));
-<<<<<<< HEAD
-
-=======
->>>>>>> ea91014ced2e389037b35870a15759ca0bb6ec23
 process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
 
 // Handle uncaught exceptions
